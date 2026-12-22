@@ -6,11 +6,17 @@
     <meta charset="UTF-8" />
 </head>
 
-<body>
+<body th:object="${loginForm}">
+	<ul>
+		<li th:each="error:${#fields.detailedErrors()}">
+			<span th:text="${error.message}"></span>
+		</li>
+		
+	</ul>
     <div>ログイン</div>
     <form method="post" action="/shop/login">
-        ユーザID:<input type="text" name="userId" /><br />
-        パスワード:<input type="password" name="password" /><br />
+        ユーザID:<input type="text" th:field="*{userId}"/><br />
+        パスワード:<input type="password" th:field="*{password}"/><br />
         <input type="submit" value="ログイン" />
     </form>
 </body>

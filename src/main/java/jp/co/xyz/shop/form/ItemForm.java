@@ -1,4 +1,4 @@
-package jp.co.xyz.shop.entity;
+package jp.co.xyz.shop.form;
 
 public class ItemForm {
 	private int id;

@@ -1,0 +1,27 @@
+@charset "utf-8";
+
+div#header {
+    background-color: #ccffff;
+    height: 80px;
+}
+
+div#container {
+}
+
+div#sidebar {
+    background-color: #66ffff;
+    float: left;
+    height: 200px;
+    width: 150px;
+}
+
+div#main {
+    float: left;
+    height: 200px;
+}
+
+div#footer {
+    background-color: #ccffff;
+    clear: left;
+    height: 80px;
+}

@@ -14,7 +14,7 @@ public interface ItemRepository extends JpaRepository<Item, Integer> {
 	
 	List<Item> findByNameLike(String name);
 	
-	@Query("SELECT i FROM Item i INNER JOIN i.category c WEHRE i.id = :id")
+	@Query("SELECT i FROM Item i INNER JOIN i.category c WHERE i.id = :id")
 	public Item findItemInnerJoin(@Param("id") Integer id);
 
 }

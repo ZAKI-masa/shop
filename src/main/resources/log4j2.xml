@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration>
+		<Appenders>
+			<Console name="sample" target="SYSTEM_OUT">
+				<PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %p %c %m%n"></PatternLayout>
+			</Console>
+		</Appenders>
+		<Loggers>
+			<Root level="INFO">
+				<AppenderRef ref="sample" />
+			</Root>
+		</Loggers>
+</Configuration>

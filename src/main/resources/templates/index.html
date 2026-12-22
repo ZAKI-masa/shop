@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::body/content()})}">
 <head>
-    <meta charset="UTF-8" />
-    <title>Insert title here</title>
+<meta charset="UTF-8" />
+<title>Insert title here</title>
 </head>
-
 <body>
     <div>トップページ</div>
-	<div th:text="${session.userId}"></div>
-	    <a href="login">ログイン</a>
-	    <a href="logout">ログアウト</a>
+    <div th:text="${session.userId}"></div>
+    <a href="login">ログイン</a>
+    <a href="logout">ログアウト</a>
 </body>
-
 </html>

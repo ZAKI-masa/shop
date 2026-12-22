@@ -1,6 +1,7 @@
 package jp.co.xyz.shop.controller;
 
 import org.springframework.stereotype.Controller;
+
 import java.util.List;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
@@ -9,7 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import jp.co.xyz.shop.entity.Item;
-import jp.co.xyz.shop.entity.ItemForm;
+import jp.co.xyz.shop.form.ItemForm;
 import jp.co.xyz.shop.repository.ItemRepository;
 
 
@@ -116,6 +117,12 @@ public class ItemController {
     public static <T> T autoCast(Object obj) {
         T castObj = (T) obj;
         return castObj;
+    }
+    
+    @GetMapping("/items/searchWithQuery/{id}")
+    public String searchWithQuery(@PathVariable int id,Model model) {
+    	model.addAttribute("items",repository.findItemInnerJoin(id));
+    	return "items/item_category_list";
     }
 
 
