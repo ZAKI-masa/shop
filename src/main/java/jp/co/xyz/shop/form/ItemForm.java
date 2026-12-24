@@ -4,8 +4,15 @@ public class ItemForm {
 	private int id;
 	private String name;
 	private int price;
+	private Integer categoryId;
 	
 	
+	public Integer getCategoryId() {
+		return categoryId;
+	}
+	public void setCategoryId(Integer categoryId) {
+		this.categoryId = categoryId;
+	}
 	public int getId() {
 		return id;
 	}
