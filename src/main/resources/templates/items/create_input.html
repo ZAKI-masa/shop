@@ -11,6 +11,11 @@
     <form method="post" th:action="@{/items/create/complete}">
         商品名:<input type="text" name="name" />
         価格:<input type="number" name="price" />
+		カテゴリ:
+		<select name="categoryId" required>
+		  <option value="">選んでください</option>
+		  <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+		</select>
         <input type="submit" value="登録する" />
     </form>
 	

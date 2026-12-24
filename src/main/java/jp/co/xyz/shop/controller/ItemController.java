@@ -2,6 +2,7 @@ package jp.co.xyz.shop.controller;
 
 import org.springframework.stereotype.Controller;
 
+
 import java.util.List;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
@@ -9,19 +10,24 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import jp.co.xyz.shop.entity.Category;
 import jp.co.xyz.shop.entity.Item;
 import jp.co.xyz.shop.form.ItemForm;
+import jp.co.xyz.shop.repository.CategoryRepository;
 import jp.co.xyz.shop.repository.ItemRepository;
 
 
 @Controller
 public class ItemController {
 	private final ItemRepository repository;
+	private final CategoryRepository categoryRepository;
 	private final EntityManager entityManager;
 	
 	//コンストラクタインジェクション
-	public ItemController(ItemRepository repository,EntityManager entityManager) {
+	public ItemController(ItemRepository repository,CategoryRepository categoryRepository,EntityManager entityManager) {
 		this.repository = repository;
+		this.categoryRepository = categoryRepository;
 		this.entityManager = entityManager;
 	}
 	
@@ -58,14 +64,21 @@ public class ItemController {
 	}
 	
 	@GetMapping("/items/create/input")
-	public String createInput() {
-			return "items/create_input";	
-		}
+	public String createInput(Model model) {
+		model.addAttribute("categories",categoryRepository.findAll());
+		return "items/create_input";	
+	}
 	@PostMapping("/items/create/complete")
 	public String createComplete(ItemForm form) {
 		Item item = new Item();
 		item.setName(form.getName());
 		item.setPrice(form.getPrice());
+		 // 追加：番号でカテゴリを探してセットする
+		Category category = categoryRepository.findById(form.getCategoryId()).orElse(null);
+		if(category == null){
+			return "redirect:/items/create/input";
+		}
+		item.setCategory(category);
 		repository.save(item);
 		return "redirect:/items/getOne/" + item.getId();
 		
