@@ -12,54 +12,98 @@
         </div>
 
         <section class="card">
-            <div class="table-wrap">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th class="col-id">ID</th>
-                            <th>商品名</th>
-                            <th>カテゴリ</th>
-                            <th class="col-price">価格</th>
-                            <th class="col-actions">操作</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="item: ${items}">
-                            <td class="col-id" th:text="${item.id}"></td>
-                            <td>
-                                <a class="item-name-link" th:href="@{/items/getOne/{id}(id=${item.id})}" th:text="${item.name}"></a>
-                            </td>
-                            <td>
-                                <span class="category-badge" th:text="${item.category != null ? item.category.name : ''}"></span>
-                            </td>
-                            <td class="col-price" th:text="${item.price} + '円'"></td>
-                            <td class="col-actions">
-                                <div class="row-actions">
-                                    <a class="btn btn-sm" th:href="@{/items/update/input/{id}(id=${item.id})}">編集</a>
-                                    <a class="btn btn-danger-outline btn-sm" th:href="@{/items/delete/input}">削除</a>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="card-section">
+                <form class="filter-bar" method="get" th:action="@{/items}">
+                    <div class="filter-field">
+                        <label class="form-label" for="keyword">商品名で検索</label>
+                        <input class="form-control" id="keyword" name="keyword" type="text"
+                               th:value="${keyword}" placeholder="例：りんご、お茶" />
+                    </div>
+                    <div class="filter-field filter-field--select">
+                        <label class="form-label" for="categoryId">カテゴリ</label>
+                        <select class="form-control" id="categoryId" name="categoryId">
+                            <option value="">すべてのカテゴリ</option>
+                            <option th:each="c : ${categories}"
+                                    th:value="${c.id}"
+                                    th:text="${c.name}"
+                                    th:selected="${categoryId != null and categoryId == c.id}"></option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" type="submit">検索</button>
+                        <a class="btn" th:href="@{/items}">クリア</a>
+                    </div>
+                </form>
             </div>
 
-            <div class="card-section pagination-bar" th:if="${pages.totalPages > 0}">
-                <div class="pagination-info" th:text="'全 ' + ${pages.totalElements} + ' 件（' + (${pages.number} + 1) + ' / ' + ${pages.totalPages} + ' ページ）'"></div>
-                <ul class="pagination" aria-label="ページ切り替え">
-                    <li>
-                        <span class="is-disabled" th:if="${pages.first}">&lt;&lt;</span>
-                        <a th:if="${not pages.first}" th:href="@{/items/findAllPaging(page=0)}">&lt;&lt;</a>
-                    </li>
-                    <li th:each="i : ${#numbers.sequence(0, pages.totalPages - 1)}">
-                        <span class="is-current" th:if="${i == pages.number}" th:text="${i + 1}"></span>
-                        <a th:if="${i != pages.number}" th:href="@{/items/findAllPaging(page=${i})}" th:text="${i + 1}"></a>
-                    </li>
-                    <li>
-                        <span class="is-disabled" th:if="${pages.last}">&gt;&gt;</span>
-                        <a th:if="${not pages.last}" th:href="@{/items/findAllPaging(page=${pages.totalPages - 1})}">&gt;&gt;</a>
-                    </li>
-                </ul>
+            <th:block th:if="${!#lists.isEmpty(items)}">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="col-id">ID</th>
+                                <th>商品名</th>
+                                <th>カテゴリ</th>
+                                <th class="col-price">価格</th>
+                                <th class="col-actions">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${items}">
+                                <td class="col-id" th:text="${item.id}"></td>
+                                <td>
+                                    <a class="item-name-link" th:href="@{/items/getOne/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                                </td>
+                                <td>
+                                    <span class="category-badge" th:text="${item.category != null ? item.category.name : ''}"></span>
+                                </td>
+                                <td class="col-price" th:text="${item.price} + '円'"></td>
+                                <td class="col-actions">
+                                    <div class="row-actions">
+                                        <a class="btn btn-sm" th:href="@{/items/update/input/{id}(id=${item.id})}">編集</a>
+                                        <a class="btn btn-danger-outline btn-sm" th:href="@{/items/delete/input}">削除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-section pagination-bar" th:if="${pages.totalPages > 0}">
+                    <div class="pagination-info"
+                         th:text="'全 ' + ${pages.totalElements} + ' 件中 ' + (${pages.number * pages.size + 1}) + '〜' + (${pages.number * pages.size + pages.numberOfElements}) + ' 件を表示'"></div>
+                    <ul class="pagination" aria-label="ページ切り替え">
+                        <li>
+                            <span class="is-disabled" th:if="${pages.first}">前へ</span>
+                            <a th:if="${not pages.first}"
+                               th:href="@{/items(page=${pages.number - 1}, keyword=${!#strings.isEmpty(keyword) ? keyword : null}, categoryId=${categoryId})}">前へ</a>
+                        </li>
+                        <li th:each="i : ${#numbers.sequence(0, pages.totalPages - 1)}">
+                            <span class="is-current" th:if="${i == pages.number}" th:text="${i + 1}"></span>
+                            <a th:if="${i != pages.number}"
+                               th:href="@{/items(page=${i}, keyword=${!#strings.isEmpty(keyword) ? keyword : null}, categoryId=${categoryId})}"
+                               th:text="${i + 1}"></a>
+                        </li>
+                        <li>
+                            <span class="is-disabled" th:if="${pages.last}">次へ</span>
+                            <a th:if="${not pages.last}"
+                               th:href="@{/items(page=${pages.number + 1}, keyword=${!#strings.isEmpty(keyword) ? keyword : null}, categoryId=${categoryId})}">次へ</a>
+                        </li>
+                    </ul>
+                </div>
+            </th:block>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(items)}">
+                <th:block th:if="${!#strings.isEmpty(keyword) or categoryId != null}">
+                    <p class="empty-state-title">条件に合う商品が見つかりませんでした</p>
+                    <p class="empty-state-text">キーワードやカテゴリの条件を変えて、もう一度お試しください。</p>
+                    <a class="btn" th:href="@{/items}">検索条件をクリア</a>
+                </th:block>
+                <th:block th:if="${#strings.isEmpty(keyword) and categoryId == null}">
+                    <p class="empty-state-title">登録されている商品がありません</p>
+                    <p class="empty-state-text">「新規登録」ボタンから最初の商品を登録してください。</p>
+                    <a class="btn btn-primary" th:href="@{/items/create/input}">新規登録</a>
+                </th:block>
             </div>
         </section>
     </div>
