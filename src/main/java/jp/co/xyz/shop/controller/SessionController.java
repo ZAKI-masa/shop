@@ -46,9 +46,10 @@ public class SessionController {
 	}
 	
 	@GetMapping("/logout")
-	public String logout(HttpSession session) {
+	public String logout(HttpSession session, RedirectAttributes redirectAttributes) {
 		session.invalidate();
-		return "redirect:/";
+		redirectAttributes.addFlashAttribute("successMessage", "ログアウトしました。");
+		return "redirect:/login";
 	}
 
 }
