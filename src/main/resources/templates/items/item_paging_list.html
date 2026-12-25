@@ -1,58 +1,67 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('商品一覧', 'list', ~{::body/content()})}">
 <head>
     <meta charset="UTF-8" />
-    <title>Insert title here</title>
-    <link th:href="@{/css/style.css}" rel="stylesheet" />
+    <title>商品一覧</title>
 </head>
-
 <body>
-    <div>商品一覧</div>
+    <div class="page-container">
+        <div class="page-header">
+            <h1 class="page-title">商品一覧</h1>
+            <a class="btn btn-primary" th:href="@{/items/create/input}">新規登録</a>
+        </div>
 
-    <table>
-        <tr>
-            <th>商品番号</th>
-            <th>商品名</th>
-            <th>価格</th>
-            <th>カテゴリ</th>
-        </tr>
+        <section class="card">
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>商品名</th>
+                            <th>カテゴリ</th>
+                            <th class="col-price">価格</th>
+                            <th class="col-actions">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item: ${items}">
+                            <td class="col-id" th:text="${item.id}"></td>
+                            <td>
+                                <a class="item-name-link" th:href="@{/items/getOne/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                            </td>
+                            <td>
+                                <span class="category-badge" th:text="${item.category != null ? item.category.name : ''}"></span>
+                            </td>
+                            <td class="col-price" th:text="${item.price} + '円'"></td>
+                            <td class="col-actions">
+                                <div class="row-actions">
+                                    <a class="btn btn-sm" th:href="@{/items/update/input/{id}(id=${item.id})}">編集</a>
+                                    <a class="btn btn-danger-outline btn-sm" th:href="@{/items/delete/input}">削除</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <!-- 商品情報 -->
-        <tr th:each="item: ${items}">
-            <td th:text="${item.id}"></td>
-            <td th:text="${item.name}"></td>
-            <td th:text="${item.price}"></td>
-            <td th:text="${item.category.name}"></td>
-        </tr>
-    </table>
-
-    <!-- ページリンク -->
-    <ul class="paging">
-        <!-- 先頭のページリンク -->
-        <li>
-            <span th:if="${pages.first}">&lt;&lt;</span>
-            <a th:if="${not pages.first}" th:href="@{${url}(page=0)}">
-                &lt;&lt;
-            </a>
-        </li>
-
-        <!-- 指定ページへのリンク -->
-        <li th:each="i : ${#numbers.sequence(0, pages.totalPages-1)}">
-            <span th:if="${i}==${pages.number}" th:text="${i+1}"></span>
-            <a th:if="${i}!=${pages.number}" th:href="@{${url}(page=${i})}">
-                <span th:text="${i+1}"></span>
-            </a>
-        </li>
-
-        <!-- 末尾のページリンク -->
-        <li>
-            <span th:if="${pages.last}">&gt;&gt;</span>
-            <a th:if="${not pages.last}" th:href="@{${url}(page=(${pages.totalPages}-1))}">
-                &gt;&gt;
-            </a>
-        </li>
-    </ul>
+            <div class="card-section pagination-bar" th:if="${pages.totalPages > 0}">
+                <div class="pagination-info" th:text="'全 ' + ${pages.totalElements} + ' 件（' + (${pages.number} + 1) + ' / ' + ${pages.totalPages} + ' ページ）'"></div>
+                <ul class="pagination" aria-label="ページ切り替え">
+                    <li>
+                        <span class="is-disabled" th:if="${pages.first}">&lt;&lt;</span>
+                        <a th:if="${not pages.first}" th:href="@{/items/findAllPaging(page=0)}">&lt;&lt;</a>
+                    </li>
+                    <li th:each="i : ${#numbers.sequence(0, pages.totalPages - 1)}">
+                        <span class="is-current" th:if="${i == pages.number}" th:text="${i + 1}"></span>
+                        <a th:if="${i != pages.number}" th:href="@{/items/findAllPaging(page=${i})}" th:text="${i + 1}"></a>
+                    </li>
+                    <li>
+                        <span class="is-disabled" th:if="${pages.last}">&gt;&gt;</span>
+                        <a th:if="${not pages.last}" th:href="@{/items/findAllPaging(page=${pages.totalPages - 1})}">&gt;&gt;</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
 </body>
-
 </html>

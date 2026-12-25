@@ -1,25 +1,39 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('商品詳細', 'list', ~{::body/content()})}">
 <head>
     <meta charset="UTF-8" />
-    <title>Insert title here</title>
+    <title>商品詳細</title>
 </head>
-
 <body>
-    <div>商品詳細</div>
-    <table>
-        <tr>
-            <td>商品番号</td>
-            <td th:text="${item.id}"></td>
-        </tr>
-        <tr>
-            <td>商品名</td>
-            <td th:text="${item.name}"></td>
-        </tr>
-        <tr>
-            <td>価格</td>
-            <td th:text="${item.price}"></td>
-        </tr>
-    </table>
+    <div class="page-container page-container--narrow">
+        <a class="back-link" th:href="@{/items/findAllPaging}">← 商品一覧へ戻る</a>
+
+        <div class="page-header">
+            <h1 class="page-title">商品詳細</h1>
+        </div>
+
+        <section class="card">
+            <table class="detail-table">
+                <tr>
+                    <th>商品番号</th>
+                    <td th:text="${item.id}"></td>
+                </tr>
+                <tr>
+                    <th>商品名</th>
+                    <td th:text="${item.name}"></td>
+                </tr>
+                <tr>
+                    <th>価格</th>
+                    <td th:text="${item.price} + '円'"></td>
+                </tr>
+            </table>
+            <div class="card-section">
+                <div class="form-actions">
+                    <a class="btn btn-primary" th:href="@{/items/update/input/{id}(id=${item.id})}">編集</a>
+                    <a class="btn" th:href="@{/items/findAllPaging}">一覧へ戻る</a>
+                </div>
+            </div>
+        </section>
+    </div>
 </body>
+</html>

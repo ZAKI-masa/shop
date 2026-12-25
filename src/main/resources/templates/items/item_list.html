@@ -1,23 +1,45 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('商品一覧', 'list', ~{::body/content()})}">
 <head>
-<meta charset="UTF-8" />
-<title>Insert title here</title>
-<link th:href="@{/css/style.css}" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <title>商品一覧</title>
 </head>
 <body>
-    <div>商品一覧</div>
-    <table>
-        <tr>
-            <th>商品番号</th>
-            <th>商品名</th>
-            <th>価格</th>
-        </tr>
-        <tr th:each="item: ${items}">
-            <td th:text="${item.id}"></td>
-            <td th:text="${item.name}"></td>
-            <td th:text="${item.price}"></td>
-        </tr>
-    </table>
+    <div class="page-container">
+        <div class="page-header">
+            <h1 class="page-title">商品一覧</h1>
+            <a class="btn btn-primary" th:href="@{/items/create/input}">新規登録</a>
+        </div>
+
+        <section class="card">
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>商品名</th>
+                            <th class="col-price">価格</th>
+                            <th class="col-actions">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item: ${items}">
+                            <td class="col-id" th:text="${item.id}"></td>
+                            <td>
+                                <a class="item-name-link" th:href="@{/items/getOne/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                            </td>
+                            <td class="col-price" th:text="${item.price} + '円'"></td>
+                            <td class="col-actions">
+                                <div class="row-actions">
+                                    <a class="btn btn-sm" th:href="@{/items/update/input/{id}(id=${item.id})}">編集</a>
+                                    <a class="btn btn-danger-outline btn-sm" th:href="@{/items/delete/input}">削除</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
 </body>
 </html>

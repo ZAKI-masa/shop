@@ -1,17 +1,35 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('商品の削除', 'list', ~{::body/content()})}">
 <head>
     <meta charset="UTF-8" />
-    <title>Insert title here</title>
+    <title>商品の削除</title>
 </head>
-
 <body>
-    <div>商品の削除</div>
-    <form method="post" th:action="@{/items/delete/complete}">
-        商品番号:<input type="text" name="id" />
-        <input type="submit" value="削除する" />
-    </form>
-</body>
+    <div class="page-container page-container--narrow">
+        <a class="back-link" th:href="@{/items/findAllPaging}">← 商品一覧へ戻る</a>
 
+        <div class="page-header">
+            <h1 class="page-title">商品の削除</h1>
+        </div>
+
+        <section class="card">
+            <div class="card-body">
+                <form method="post" th:action="@{/items/delete/complete}">
+                    <div class="form-group">
+                        <label class="form-label" for="id">
+                            商品番号
+                            <span class="required-badge">必須</span>
+                        </label>
+                        <input class="form-control" id="id" type="text" name="id" placeholder="削除する商品の番号を入力" />
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-danger" type="submit">削除する</button>
+                        <a class="btn" th:href="@{/items/findAllPaging}">キャンセル</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</body>
 </html>
