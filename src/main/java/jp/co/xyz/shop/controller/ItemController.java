@@ -6,10 +6,13 @@ import org.springframework.stereotype.Controller;
 import java.util.List;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import jp.co.xyz.shop.entity.Category;
 import jp.co.xyz.shop.entity.Item;
@@ -31,6 +34,31 @@ public class ItemController {
 		this.entityManager = entityManager;
 	}
 	
+
+	@GetMapping("/items")
+	public String showItems(
+			@RequestParam(required = false) String keyword,
+			@RequestParam(required = false) Integer categoryId,
+			Pageable pageable,
+			Model model) {
+		String trimmedKeyword = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
+		Page<Item> pages;
+		if (trimmedKeyword != null && categoryId != null) {
+			pages = repository.findByNameContainingAndCategoryIdOrderByIdAsc(trimmedKeyword, categoryId, pageable);
+		} else if (trimmedKeyword != null) {
+			pages = repository.findByNameContainingOrderByIdAsc(trimmedKeyword, pageable);
+		} else if (categoryId != null) {
+			pages = repository.findByCategoryIdOrderByIdAsc(categoryId, pageable);
+		} else {
+			pages = repository.findAllByOrderByIdAsc(pageable);
+		}
+		model.addAttribute("pages", pages);
+		model.addAttribute("items", pages.getContent());
+		model.addAttribute("categories", categoryRepository.findAll());
+		model.addAttribute("keyword", trimmedKeyword != null ? trimmedKeyword : "");
+		model.addAttribute("categoryId", categoryId);
+		return "items/item_paging_list";
+	}
 
 	@GetMapping("/items/findAll")
 	public String showItemList(Model model) {
