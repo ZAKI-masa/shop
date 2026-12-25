@@ -6,7 +6,7 @@
 </head>
 <body>
     <div class="page-container page-container--narrow">
-        <a class="back-link" th:href="@{/items/findAllPaging}">← 商品一覧へ戻る</a>
+        <a class="back-link" th:href="@{/items}">← 商品一覧へ戻る</a>
 
         <div class="page-header">
             <h1 class="page-title">商品詳細</h1>
@@ -30,7 +30,7 @@
             <div class="card-section">
                 <div class="form-actions">
                     <a class="btn btn-primary" th:href="@{/items/update/input/{id}(id=${item.id})}">編集</a>
-                    <a class="btn" th:href="@{/items/findAllPaging}">一覧へ戻る</a>
+                    <a class="btn" th:href="@{/items}">一覧へ戻る</a>
                 </div>
             </div>
         </section>

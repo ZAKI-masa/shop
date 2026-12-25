@@ -135,7 +135,7 @@ public class ItemController {
 	@PostMapping("/items/delete/complete")
 	public String deleteComplete(ItemForm form) {
 		repository.deleteById(form.getId());
-		return "redirect:/items/findAll";
+		return "redirect:/items";
 	}
 	
 	@GetMapping("/items/findItemAndCategory")

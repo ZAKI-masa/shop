@@ -3,7 +3,7 @@
     <nav aria-label="メインメニュー">
         <ul class="nav-list">
             <li>
-                <a class="nav-link" th:classappend="${activeMenu == 'list'} ? ' is-active'" th:href="@{/items/findAllPaging}">商品一覧</a>
+                <a class="nav-link" th:classappend="${activeMenu == 'list'} ? ' is-active'" th:href="@{/items}">商品一覧</a>
             </li>
             <li>
                 <a class="nav-link" th:classappend="${activeMenu == 'create'} ? ' is-active'" th:href="@{/items/create/input}">新規登録</a>
