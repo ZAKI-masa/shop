@@ -1,9 +1,5 @@
 @charset "utf-8";
 
-table.item {
-    background-color: red;
-}
-
 .paging {
     text-align: center;
     margin: 15px 0;

@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(body)">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(pageTitle, activeMenu, body)">
 <head>
-<meta charset="UTF-8" />
-<link th:href="@{/css/layout.css}" rel="stylesheet" />
-<title>Insert title here</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${pageTitle != null && !pageTitle.isEmpty() ? pageTitle + ' | shop 商品管理' : 'shop 商品管理'}">shop 商品管理</title>
+    <link th:href="@{/css/app.css}" rel="stylesheet" />
 </head>
 <body>
-    <div th:replace="~{header :: layout-header}"></div>
-    <div id="container">
-        <div th:replace="~{sidebar :: layout-sidebar}"></div>
-        <div id="main" th:replace="${body}"></div>
+    <div class="app-shell">
+        <div th:replace="~{header :: layout-header}"></div>
+        <div class="app-body">
+            <div th:replace="~{sidebar :: layout-sidebar(${activeMenu})}"></div>
+            <main class="app-main">
+                <th:block th:replace="${body}"></th:block>
+            </main>
+        </div>
+        <div th:replace="~{footer :: layout-footer}"></div>
     </div>
-    <div th:replace="~{footer :: layout-footer}"></div>
 </body>
 </html>

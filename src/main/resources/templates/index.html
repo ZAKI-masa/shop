@@ -1,13 +1,28 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::body/content()})}">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('トップページ', '', ~{::body/content()})}">
 <head>
-<meta charset="UTF-8" />
-<title>Insert title here</title>
+    <meta charset="UTF-8" />
+    <title>トップページ</title>
 </head>
 <body>
-    <div>トップページ</div>
-    <div th:text="${session.userId}"></div>
-    <a href="login">ログイン</a>
-    <a href="logout">ログアウト</a>
+    <div class="page-container page-container--narrow">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">shop 商品管理</h1>
+                <p class="page-subtitle">商品の確認・新規登録・編集を画面のボタンから行えます。</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <div class="card-body">
+                <div class="form-actions">
+                    <a class="btn btn-primary" th:href="@{/items/findAllPaging}">商品一覧を見る</a>
+                    <a class="btn" th:href="@{/items/create/input}">新規登録</a>
+                    <a class="btn" th:if="${session.userId == null}" th:href="@{/login}">ログイン</a>
+                    <a class="btn" th:if="${session.userId != null}" th:href="@{/logout}">ログアウト</a>
+                </div>
+            </div>
+        </section>
+    </div>
 </body>
 </html>

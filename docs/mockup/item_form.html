@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商品の新規登録（デザイン見本） | shop 商品管理</title>
+    <link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- 上部ヘッダー：ログイン情報とログアウト -->
+        <header class="app-header">
+            <a class="app-brand" href="item_list.html">shop 商品管理</a>
+            <div class="header-user">
+                <span class="user-badge">ユーザーID: 1001</span>
+                <a class="btn btn-sm" href="#" onclick="alert('見本のためログアウトは動きません'); return false;">ログアウト</a>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- 左メニュー：商品一覧・新規登録 -->
+            <aside class="app-sidebar">
+                <div class="sidebar-label">メニュー</div>
+                <nav aria-label="メインメニュー">
+                    <ul class="nav-list">
+                        <li><a class="nav-link" href="item_list.html">商品一覧</a></li>
+                        <li><a class="nav-link is-active" href="item_form.html">新規登録</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- メインエリア -->
+            <main class="app-main">
+                <div class="page-container page-container--narrow">
+                    <a class="back-link" href="item_list.html">← 商品一覧へ戻る</a>
+
+                    <div class="page-header">
+                        <h1 class="page-title">商品の新規登録</h1>
+                    </div>
+
+                    <!-- 通常時の登録フォーム -->
+                    <section class="card">
+                        <div class="card-body">
+                            <form onsubmit="alert('見本のため登録は動きません'); return false;">
+                                <div class="form-group">
+                                    <label class="form-label" for="name">
+                                        商品名
+                                        <span class="required-badge">必須</span>
+                                    </label>
+                                    <input class="form-control" id="name" name="name" type="text" placeholder="例：サンふじりんご" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="price">
+                                        価格（円）
+                                        <span class="required-badge">必須</span>
+                                    </label>
+                                    <input class="form-control" id="price" name="price" type="number" min="0" placeholder="例：250" />
+                                    <span class="form-hint">0円以上の半角数字で入力してください。</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="categoryId">
+                                        カテゴリ
+                                        <span class="required-badge">必須</span>
+                                    </label>
+                                    <select class="form-control" id="categoryId" name="categoryId">
+                                        <option value="">選んでください</option>
+                                        <option value="1">食料品</option>
+                                        <option value="2">飲料</option>
+                                        <option value="3">日用品</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button class="btn btn-primary" type="submit">登録する</button>
+                                    <a class="btn" href="item_list.html">キャンセル</a>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- 参考見本：入力エラーが項目の近くに表示される例 -->
+                    <div class="mockup-divider">【参考見本】入力エラーがあるときの表示（保存せず各項目の近くに案内）</div>
+                    <section class="card">
+                        <div class="card-body">
+                            <form onsubmit="return false;">
+                                <div class="form-group">
+                                    <label class="form-label" for="err-name">
+                                        商品名
+                                        <span class="required-badge">必須</span>
+                                    </label>
+                                    <input class="form-control is-invalid" id="err-name" type="text" value="" />
+                                    <span class="field-error">商品名を入力してください。</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="err-price">
+                                        価格（円）
+                                        <span class="required-badge">必須</span>
+                                    </label>
+                                    <input class="form-control is-invalid" id="err-price" type="number" value="-100" />
+                                    <span class="field-error">価格は0以上の数値で入力してください。</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="err-category">
+                                        カテゴリ
+                                        <span class="required-badge">必須</span>
+                                    </label>
+                                    <select class="form-control is-invalid" id="err-category">
+                                        <option value="" selected>選んでください</option>
+                                        <option value="1">食料品</option>
+                                        <option value="2">飲料</option>
+                                        <option value="3">日用品</option>
+                                    </select>
+                                    <span class="field-error">カテゴリを選択してください。</span>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button class="btn btn-primary" type="submit">登録する</button>
+                                    <a class="btn" href="item_list.html">キャンセル</a>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

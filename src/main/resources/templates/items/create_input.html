@@ -1,25 +1,54 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('商品の新規登録', 'create', ~{::body/content()})}">
 <head>
     <meta charset="UTF-8" />
-    <title>Insert title here</title>
+    <title>商品の新規登録</title>
 </head>
-
 <body>
-    <div>商品の新規登録</div>
-    <form method="post" th:action="@{/items/create/complete}">
-        商品名:<input type="text" name="name" />
-        価格:<input type="number" name="price" />
-		カテゴリ:
-		<select name="categoryId" required>
-		  <option value="">選んでください</option>
-		  <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
-		</select>
-        <input type="submit" value="登録する" />
-    </form>
-	
-	
-</body>
+    <div class="page-container page-container--narrow">
+        <a class="back-link" th:href="@{/items/findAllPaging}">← 商品一覧へ戻る</a>
 
+        <div class="page-header">
+            <h1 class="page-title">商品の新規登録</h1>
+        </div>
+
+        <section class="card">
+            <div class="card-body">
+                <form method="post" th:action="@{/items/create/complete}">
+                    <div class="form-group">
+                        <label class="form-label" for="name">
+                            商品名
+                            <span class="required-badge">必須</span>
+                        </label>
+                        <input class="form-control" id="name" type="text" name="name" placeholder="例：サンふじりんご" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="price">
+                            価格（円）
+                            <span class="required-badge">必須</span>
+                        </label>
+                        <input class="form-control" id="price" type="number" name="price" placeholder="例：250" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="categoryId">
+                            カテゴリ
+                            <span class="required-badge">必須</span>
+                        </label>
+                        <select class="form-control" id="categoryId" name="categoryId" required>
+                            <option value="">選んでください</option>
+                            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">登録する</button>
+                        <a class="btn" th:href="@{/items/findAllPaging}">キャンセル</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</body>
 </html>

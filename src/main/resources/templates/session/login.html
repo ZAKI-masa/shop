@@ -1,24 +1,65 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Insert title here</title>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ログイン | shop 商品管理</title>
+    <link th:href="@{/css/app.css}" rel="stylesheet" />
 </head>
+<body>
+    <div class="auth-shell">
+        <div class="auth-card">
+            <p class="auth-brand">shop 商品管理</p>
 
-<body th:object="${loginForm}">
-	<ul>
-		<li th:each="error:${#fields.detailedErrors()}">
-			<span th:text="${error.message}"></span>
-		</li>
-		
-	</ul>
-    <div>ログイン</div>
-    <form method="post" action="/shop/login">
-        ユーザID:<input type="text" th:field="*{userId}"/><br />
-        パスワード:<input type="password" th:field="*{password}"/><br />
-        <input type="submit" value="ログイン" />
-    </form>
+            <section class="card">
+                <div class="card-body">
+                    <div class="auth-header">
+                        <h1 class="auth-title">ログイン</h1>
+                        <p class="auth-subtitle">ユーザーIDとパスワードを入力してください。</p>
+                    </div>
+
+                    <form method="post" th:action="@{/login}" th:object="${loginForm}">
+                        <div class="flash-message flash-message--error" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                            <ul class="error-list">
+                                <li th:each="err : ${#fields.globalErrors()}" th:text="${err}"></li>
+                            </ul>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="userId">
+                                ユーザーID
+                                <span class="required-badge">必須</span>
+                            </label>
+                            <input class="form-control"
+                                   th:classappend="${#fields.hasErrors('userId')} ? ' is-invalid'"
+                                   id="userId"
+                                   type="text"
+                                   th:field="*{userId}"
+                                   autocomplete="username" />
+                            <span class="field-error" th:if="${#fields.hasErrors('userId')}" th:errors="*{userId}"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="password">
+                                パスワード
+                                <span class="required-badge">必須</span>
+                            </label>
+                            <input class="form-control"
+                                   th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'"
+                                   id="password"
+                                   type="password"
+                                   th:field="*{password}"
+                                   autocomplete="current-password" />
+                            <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary btn-block" type="submit">ログイン</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
 </body>
-
 </html>

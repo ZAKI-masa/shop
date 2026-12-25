@@ -1,3 +1,13 @@
-<div id="sidebar" th:fragment="layout-sidebar">
-    サイドバー
-</div>
+<aside class="app-sidebar" xmlns:th="http://www.thymeleaf.org" th:fragment="layout-sidebar(activeMenu)">
+    <div class="sidebar-label">メニュー</div>
+    <nav aria-label="メインメニュー">
+        <ul class="nav-list">
+            <li>
+                <a class="nav-link" th:classappend="${activeMenu == 'list'} ? ' is-active'" th:href="@{/items/findAllPaging}">商品一覧</a>
+            </li>
+            <li>
+                <a class="nav-link" th:classappend="${activeMenu == 'create'} ? ' is-active'" th:href="@{/items/create/input}">新規登録</a>
+            </li>
+        </ul>
+    </nav>
+</aside>
