@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商品一覧（デザイン見本） | shop 商品管理</title>
+    <link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- 上部ヘッダー：ログイン情報とログアウト -->
+        <header class="app-header">
+            <a class="app-brand" href="item_list.html">shop 商品管理</a>
+            <div class="header-user">
+                <span class="user-badge">ユーザーID: 1001</span>
+                <a class="btn btn-sm" href="#" onclick="alert('見本のためログアウトは動きません'); return false;">ログアウト</a>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- 左メニュー：商品一覧・新規登録 -->
+            <aside class="app-sidebar">
+                <div class="sidebar-label">メニュー</div>
+                <nav aria-label="メインメニュー">
+                    <ul class="nav-list">
+                        <li><a class="nav-link is-active" href="item_list.html">商品一覧</a></li>
+                        <li><a class="nav-link" href="item_form.html">新規登録</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- メインエリア -->
+            <main class="app-main">
+                <div class="page-container">
+                    <!-- ページタイトル＋右上の「商品を追加」ボタン -->
+                    <div class="page-header">
+                        <h1 class="page-title">商品一覧</h1>
+                        <a class="btn btn-primary" href="item_form.html">商品を追加</a>
+                    </div>
+
+                    <!-- 保存・削除後の結果メッセージ見本 -->
+                    <div class="flash-message" role="status">
+                        商品「サンふじりんご」を登録しました。
+                    </div>
+
+                    <!-- 検索・絞り込み＋一覧テーブルカード -->
+                    <section class="card">
+                        <div class="card-section">
+                            <form class="filter-bar" onsubmit="return false;">
+                                <div class="filter-field">
+                                    <label class="form-label" for="keyword">商品名で検索</label>
+                                    <input class="form-control" id="keyword" type="text" placeholder="例：りんご、お茶" />
+                                </div>
+                                <div class="filter-field filter-field--select">
+                                    <label class="form-label" for="categoryId">カテゴリ</label>
+                                    <select class="form-control" id="categoryId">
+                                        <option value="">すべてのカテゴリ</option>
+                                        <option value="1">食料品</option>
+                                        <option value="2">飲料</option>
+                                        <option value="3">日用品</option>
+                                    </select>
+                                </div>
+                                <div class="filter-actions">
+                                    <button class="btn btn-primary" type="submit">検索</button>
+                                    <button class="btn" type="reset">クリア</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-id">ID</th>
+                                        <th>商品名</th>
+                                        <th>カテゴリ</th>
+                                        <th class="col-price">価格</th>
+                                        <th class="col-actions">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-id">1</td>
+                                        <td><a class="item-name-link" href="#" onclick="alert('本番では商品詳細画面へ移動します'); return false;">サンふじりんご</a></td>
+                                        <td><span class="category-badge">食料品</span></td>
+                                        <td class="col-price">250円</td>
+                                        <td class="col-actions">
+                                            <div class="row-actions">
+                                                <a class="btn btn-sm" href="item_form.html">編集</a>
+                                                <button class="btn btn-danger btn-sm" type="button" onclick="confirm('「サンふじりんご」を削除しますか？この操作は元に戻せません。')">削除</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-id">2</td>
+                                        <td><a class="item-name-link" href="#" onclick="alert('本番では商品詳細画面へ移動します'); return false;">緑茶 500ml</a></td>
+                                        <td><span class="category-badge">飲料</span></td>
+                                        <td class="col-price">140円</td>
+                                        <td class="col-actions">
+                                            <div class="row-actions">
+                                                <a class="btn btn-sm" href="item_form.html">編集</a>
+                                                <button class="btn btn-danger btn-sm" type="button" onclick="confirm('「緑茶 500ml」を削除しますか？この操作は元に戻せません。')">削除</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-id">3</td>
+                                        <td><a class="item-name-link" href="#" onclick="alert('本番では商品詳細画面へ移動します'); return false;">キッチンペーパー 4ロール</a></td>
+                                        <td><span class="category-badge">日用品</span></td>
+                                        <td class="col-price">380円</td>
+                                        <td class="col-actions">
+                                            <div class="row-actions">
+                                                <a class="btn btn-sm" href="item_form.html">編集</a>
+                                                <button class="btn btn-danger btn-sm" type="button" onclick="confirm('「キッチンペーパー 4ロール」を削除しますか？この操作は元に戻せません。')">削除</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="card-section pagination-bar">
+                            <div class="pagination-info">全 24 件中 1〜10 件を表示</div>
+                            <ul class="pagination" aria-label="ページ切り替え">
+                                <li><span class="is-disabled">前へ</span></li>
+                                <li><span class="is-current">1</span></li>
+                                <li><a href="#" onclick="return false;">2</a></li>
+                                <li><a href="#" onclick="return false;">3</a></li>
+                                <li><a href="#" onclick="return false;">次へ</a></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- 参考見本：検索結果が 0 件のとき -->
+                    <div class="mockup-divider">【参考見本】検索結果が 0 件のときの表示</div>
+                    <section class="card">
+                        <div class="empty-state">
+                            <p class="empty-state-title">条件に合う商品が見つかりませんでした</p>
+                            <p class="empty-state-text">キーワードやカテゴリの条件を変えて、もう一度お試しください。</p>
+                            <a class="btn" href="item_list.html">検索条件をクリア</a>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
