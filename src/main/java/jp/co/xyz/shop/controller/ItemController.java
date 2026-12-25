@@ -1,5 +1,6 @@
 package jp.co.xyz.shop.controller;
 
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -55,11 +56,11 @@ public class ItemController {
 	}
 
 	@GetMapping("/items/{id}")
-	public String showItem(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
+	public String showItem(@PathVariable Integer id, Model model, HttpServletResponse response) {
 		Item item = repository.findById(id).orElse(null);
 		if (item == null) {
-			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
-			return "redirect:/items";
+			response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+			return "items/not_found";
 		}
 		model.addAttribute("item", item);
 		return "items/item";
@@ -102,11 +103,11 @@ public class ItemController {
 	}
 
 	@GetMapping("/items/{id}/edit")
-	public String updateInput(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
+	public String updateInput(@PathVariable Integer id, Model model, HttpServletResponse response) {
 		Item item = repository.findById(id).orElse(null);
 		if (item == null) {
-			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
-			return "redirect:/items";
+			response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+			return "items/not_found";
 		}
 		if (!model.containsAttribute("itemForm")) {
 			ItemForm form = new ItemForm();
@@ -128,11 +129,12 @@ public class ItemController {
 			@PathVariable Integer id,
 			@Valid @ModelAttribute("itemForm") ItemForm form,
 			BindingResult result,
-			RedirectAttributes redirectAttributes) {
+			RedirectAttributes redirectAttributes,
+			HttpServletResponse response) {
 		Item item = repository.findById(id).orElse(null);
 		if (item == null) {
-			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
-			return "redirect:/items";
+			response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+			return "items/not_found";
 		}
 
 		Category category = null;
@@ -157,11 +159,14 @@ public class ItemController {
 	}
 
 	@PostMapping("/items/{id}/delete")
-	public String deleteComplete(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
+	public String deleteComplete(
+			@PathVariable Integer id,
+			RedirectAttributes redirectAttributes,
+			HttpServletResponse response) {
 		Item item = repository.findById(id).orElse(null);
 		if (item == null) {
-			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
-			return "redirect:/items";
+			response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+			return "items/not_found";
 		}
 		String deletedName = item.getName();
 		repository.delete(item);

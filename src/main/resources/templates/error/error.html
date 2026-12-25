@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('エラーが発生しました', '', ~{::body/content()})}">
+<head>
+    <meta charset="UTF-8" />
+    <title>エラーが発生しました</title>
+</head>
+<body>
+    <div class="page-container page-container--narrow">
+        <section class="card">
+            <div class="empty-state">
+                <p class="status-code" th:if="${status != null}" th:text="${status}">ERROR</p>
+                <h1 class="empty-state-title">エラーが発生しました</h1>
+                <p class="empty-state-text">処理中に問題が発生しました。お手数ですが、商品一覧へ戻って操作をやり直してください。</p>
+                <a class="btn btn-primary" th:href="@{/items}">商品一覧へ戻る</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
