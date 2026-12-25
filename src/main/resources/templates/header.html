@@ -1,3 +1,13 @@
-<div id="header" th:fragment="layout-header">
-    ヘッダー
-</div>
+<header class="app-header" xmlns:th="http://www.thymeleaf.org" th:fragment="layout-header">
+    <a class="app-brand" th:href="@{/items/findAllPaging}">shop 商品管理</a>
+    <div class="header-user">
+        <th:block th:if="${session.userId != null}">
+            <span class="user-badge" th:text="'ユーザーID: ' + ${session.userId}">ユーザーID: 1001</span>
+            <a class="btn btn-sm" th:href="@{/logout}">ログアウト</a>
+        </th:block>
+        <th:block th:if="${session.userId == null}">
+            <span class="user-badge">未ログイン</span>
+            <a class="btn btn-sm" th:href="@{/login}">ログイン</a>
+        </th:block>
+    </div>
+</header>
