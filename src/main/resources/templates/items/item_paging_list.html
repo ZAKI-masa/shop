@@ -11,6 +11,9 @@
             <a class="btn btn-primary" th:href="@{/items/new}">新規登録</a>
         </div>
 
+        <div class="flash-message" role="status" th:if="${successMessage != null}" th:text="${successMessage}"></div>
+        <div class="flash-message flash-message--error" role="alert" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+
         <section class="card">
             <div class="card-section">
                 <form class="filter-bar" method="get" th:action="@{/items}">
@@ -61,7 +64,11 @@
                                 <td class="col-actions">
                                     <div class="row-actions">
                                         <a class="btn btn-sm" th:href="@{/items/{id}/edit(id=${item.id})}">編集</a>
-                                        <a class="btn btn-danger-outline btn-sm" th:href="@{/items/delete/input}">削除</a>
+                                        <button class="btn btn-danger-outline btn-sm js-open-delete-dialog"
+                                                type="button"
+                                                th:attr="data-delete-url=@{/items/{id}/delete(id=${item.id})}, data-item-name=${item.name}">
+                                            削除
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -107,5 +114,49 @@
             </div>
         </section>
     </div>
+
+    <dialog class="confirm-dialog" id="deleteConfirmDialog" aria-labelledby="deleteDialogTitle">
+        <div class="confirm-dialog-body">
+            <h2 class="confirm-dialog-title" id="deleteDialogTitle">商品を削除しますか？</h2>
+            <p class="confirm-dialog-text" id="deleteDialogMessage"></p>
+        </div>
+        <div class="confirm-dialog-actions">
+            <button class="btn" type="button" id="cancelDeleteBtn">キャンセル</button>
+            <form class="inline-form" method="post" id="deleteConfirmForm" action="">
+                <button class="btn btn-danger" type="submit">削除する</button>
+            </form>
+        </div>
+    </dialog>
+
+    <script>
+        (function () {
+            var dialog = document.getElementById('deleteConfirmDialog');
+            var message = document.getElementById('deleteDialogMessage');
+            var form = document.getElementById('deleteConfirmForm');
+            var cancelBtn = document.getElementById('cancelDeleteBtn');
+            var triggers = document.querySelectorAll('.js-open-delete-dialog');
+
+            triggers.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var url = btn.getAttribute('data-delete-url');
+                    var name = btn.getAttribute('data-item-name') || '';
+                    var text = '「' + name + '」を削除しますか？この操作は元に戻せません。';
+                    form.setAttribute('action', url);
+                    message.textContent = text;
+                    if (dialog && typeof dialog.showModal === 'function') {
+                        dialog.showModal();
+                    } else if (window.confirm(text)) {
+                        form.submit();
+                    }
+                });
+            });
+
+            if (cancelBtn && dialog) {
+                cancelBtn.addEventListener('click', function () {
+                    dialog.close();
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

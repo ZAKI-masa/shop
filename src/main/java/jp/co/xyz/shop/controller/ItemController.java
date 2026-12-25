@@ -156,14 +156,16 @@ public class ItemController {
 		return "redirect:/items/" + item.getId();
 	}
 
-	@GetMapping("/items/delete/input")
-	public String deleteInput() {
-		return "items/delete_input";
-	}
-
-	@PostMapping("/items/delete/complete")
-	public String deleteComplete(ItemForm form) {
-		repository.deleteById(form.getId());
+	@PostMapping("/items/{id}/delete")
+	public String deleteComplete(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
+		Item item = repository.findById(id).orElse(null);
+		if (item == null) {
+			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
+			return "redirect:/items";
+		}
+		String deletedName = item.getName();
+		repository.delete(item);
+		redirectAttributes.addFlashAttribute("successMessage", "商品「" + deletedName + "」を削除しました。");
 		return "redirect:/items";
 	}
 }
