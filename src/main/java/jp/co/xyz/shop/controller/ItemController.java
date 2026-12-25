@@ -101,18 +101,58 @@ public class ItemController {
 		return "redirect:/items/" + item.getId();
 	}
 
-	@GetMapping("/items/update/input/{id}")
-	public String updateInput(@PathVariable int id, Model model) {
-		model.addAttribute("item", repository.getReferenceById(id));
+	@GetMapping("/items/{id}/edit")
+	public String updateInput(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
+		Item item = repository.findById(id).orElse(null);
+		if (item == null) {
+			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
+			return "redirect:/items";
+		}
+		if (!model.containsAttribute("itemForm")) {
+			ItemForm form = new ItemForm();
+			form.setId(item.getId());
+			form.setName(item.getName());
+			form.setPrice(item.getPrice());
+			if (item.getCategory() != null) {
+				form.setCategoryId(item.getCategory().getId());
+			}
+			model.addAttribute("itemForm", form);
+		}
+		model.addAttribute("itemId", item.getId());
+		model.addAttribute("categories", categoryRepository.findAll());
 		return "items/update_input";
 	}
 
-	@PostMapping("/items/update/complete/{id}")
-	public String updateComplete(ItemForm form, @PathVariable int id) {
-		Item item = repository.getReferenceById(id);
-		item.setName(form.getName());
+	@PostMapping("/items/{id}/update")
+	public String updateComplete(
+			@PathVariable Integer id,
+			@Valid @ModelAttribute("itemForm") ItemForm form,
+			BindingResult result,
+			RedirectAttributes redirectAttributes) {
+		Item item = repository.findById(id).orElse(null);
+		if (item == null) {
+			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
+			return "redirect:/items";
+		}
+
+		Category category = null;
+		if (form.getCategoryId() != null) {
+			category = categoryRepository.findById(form.getCategoryId()).orElse(null);
+			if (category == null) {
+				result.rejectValue("categoryId", "invalid.category", "選択されたカテゴリが見つかりません。");
+			}
+		}
+		if (result.hasErrors()) {
+			redirectAttributes.addFlashAttribute("org.springframework.validation.BindingResult.itemForm", result);
+			redirectAttributes.addFlashAttribute("itemForm", form);
+			return "redirect:/items/" + id + "/edit";
+		}
+
+		item.setName(form.getName().trim());
 		item.setPrice(form.getPrice());
+		item.setCategory(category);
 		repository.save(item);
+		redirectAttributes.addFlashAttribute("successMessage", "商品「" + item.getName() + "」を更新しました。");
 		return "redirect:/items/" + item.getId();
 	}
 

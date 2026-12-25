@@ -60,7 +60,7 @@
                                 <td class="col-price" th:text="${item.price} + '円'"></td>
                                 <td class="col-actions">
                                     <div class="row-actions">
-                                        <a class="btn btn-sm" th:href="@{/items/update/input/{id}(id=${item.id})}">編集</a>
+                                        <a class="btn btn-sm" th:href="@{/items/{id}/edit(id=${item.id})}">編集</a>
                                         <a class="btn btn-danger-outline btn-sm" th:href="@{/items/delete/input}">削除</a>
                                     </div>
                                 </td>
