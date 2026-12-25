@@ -8,7 +8,7 @@
     <div class="page-container">
         <div class="page-header">
             <h1 class="page-title">商品一覧</h1>
-            <a class="btn btn-primary" th:href="@{/items/create/input}">新規登録</a>
+            <a class="btn btn-primary" th:href="@{/items/new}">新規登録</a>
         </div>
 
         <section class="card">
@@ -102,7 +102,7 @@
                 <th:block th:if="${#strings.isEmpty(keyword) and categoryId == null}">
                     <p class="empty-state-title">登録されている商品がありません</p>
                     <p class="empty-state-text">「新規登録」ボタンから最初の商品を登録してください。</p>
-                    <a class="btn btn-primary" th:href="@{/items/create/input}">新規登録</a>
+                    <a class="btn btn-primary" th:href="@{/items/new}">新規登録</a>
                 </th:block>
             </div>
         </section>

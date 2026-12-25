@@ -1,10 +1,13 @@
 package jp.co.xyz.shop.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -62,23 +65,39 @@ public class ItemController {
 		return "items/item";
 	}
 
-	@GetMapping("/items/create/input")
+	@GetMapping("/items/new")
 	public String createInput(Model model) {
+		if (!model.containsAttribute("itemForm")) {
+			model.addAttribute("itemForm", new ItemForm());
+		}
 		model.addAttribute("categories", categoryRepository.findAll());
 		return "items/create_input";
 	}
 
-	@PostMapping("/items/create/complete")
-	public String createComplete(ItemForm form) {
-		Item item = new Item();
-		item.setName(form.getName());
-		item.setPrice(form.getPrice());
-		Category category = categoryRepository.findById(form.getCategoryId()).orElse(null);
-		if (category == null) {
-			return "redirect:/items/create/input";
+	@PostMapping("/items")
+	public String createComplete(
+			@Valid @ModelAttribute("itemForm") ItemForm form,
+			BindingResult result,
+			RedirectAttributes redirectAttributes) {
+		Category category = null;
+		if (form.getCategoryId() != null) {
+			category = categoryRepository.findById(form.getCategoryId()).orElse(null);
+			if (category == null) {
+				result.rejectValue("categoryId", "invalid.category", "選択されたカテゴリが見つかりません。");
+			}
 		}
+		if (result.hasErrors()) {
+			redirectAttributes.addFlashAttribute("org.springframework.validation.BindingResult.itemForm", result);
+			redirectAttributes.addFlashAttribute("itemForm", form);
+			return "redirect:/items/new";
+		}
+
+		Item item = new Item();
+		item.setName(form.getName().trim());
+		item.setPrice(form.getPrice());
 		item.setCategory(category);
 		repository.save(item);
+		redirectAttributes.addFlashAttribute("successMessage", "商品「" + item.getName() + "」を登録しました。");
 		return "redirect:/items/" + item.getId();
 	}
 

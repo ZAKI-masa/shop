@@ -17,7 +17,7 @@
             <div class="card-body">
                 <div class="form-actions">
                     <a class="btn btn-primary" th:href="@{/items}">商品一覧を見る</a>
-                    <a class="btn" th:href="@{/items/create/input}">新規登録</a>
+                    <a class="btn" th:href="@{/items/new}">新規登録</a>
                     <a class="btn" th:if="${session.userId == null}" th:href="@{/login}">ログイン</a>
                     <a class="btn" th:if="${session.userId != null}" th:href="@{/logout}">ログアウト</a>
                 </div>
