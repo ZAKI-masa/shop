@@ -589,6 +589,48 @@ a {
     color: var(--text-secondary);
 }
 
+/* 削除確認ダイアログ */
+.confirm-dialog {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0;
+    width: calc(100% - 32px);
+    max-width: 440px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.confirm-dialog::backdrop {
+    background-color: rgba(32, 34, 35, 0.45);
+}
+
+.confirm-dialog-body {
+    padding: 24px;
+}
+
+.confirm-dialog-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.confirm-dialog-text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.confirm-dialog-actions {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
 /* ログイン画面（左メニューなし・中央白カード） */
 .auth-shell {
     min-height: 100vh;
