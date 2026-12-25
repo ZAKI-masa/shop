@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jp.co.xyz.shop.entity.Category;
 import jp.co.xyz.shop.entity.Item;
@@ -50,9 +51,14 @@ public class ItemController {
 		return "items/item_paging_list";
 	}
 
-	@GetMapping("/items/getOne/{id}")
-	public String showItem(@PathVariable int id, Model model) {
-		model.addAttribute("item", repository.getReferenceById(id));
+	@GetMapping("/items/{id}")
+	public String showItem(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
+		Item item = repository.findById(id).orElse(null);
+		if (item == null) {
+			redirectAttributes.addFlashAttribute("errorMessage", "指定された商品が見つかりませんでした。");
+			return "redirect:/items";
+		}
+		model.addAttribute("item", item);
 		return "items/item";
 	}
 
@@ -73,7 +79,7 @@ public class ItemController {
 		}
 		item.setCategory(category);
 		repository.save(item);
-		return "redirect:/items/getOne/" + item.getId();
+		return "redirect:/items/" + item.getId();
 	}
 
 	@GetMapping("/items/update/input/{id}")
@@ -88,7 +94,7 @@ public class ItemController {
 		item.setName(form.getName());
 		item.setPrice(form.getPrice());
 		repository.save(item);
-		return "redirect:/items/getOne/" + item.getId();
+		return "redirect:/items/" + item.getId();
 	}
 
 	@GetMapping("/items/delete/input")

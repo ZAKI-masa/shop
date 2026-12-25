@@ -52,7 +52,7 @@
                             <tr th:each="item : ${items}">
                                 <td class="col-id" th:text="${item.id}"></td>
                                 <td>
-                                    <a class="item-name-link" th:href="@{/items/getOne/{id}(id=${item.id})}" th:text="${item.name}"></a>
+                                    <a class="item-name-link" th:href="@{/items/{id}(id=${item.id})}" th:text="${item.name}"></a>
                                 </td>
                                 <td>
                                     <span class="category-badge" th:text="${item.category != null ? item.category.name : ''}"></span>

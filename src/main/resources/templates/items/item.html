@@ -12,6 +12,9 @@
             <h1 class="page-title">商品詳細</h1>
         </div>
 
+        <div class="flash-message" role="status" th:if="${successMessage != null}" th:text="${successMessage}"></div>
+        <div class="flash-message flash-message--error" role="alert" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+
         <section class="card">
             <table class="detail-table">
                 <tr>
@@ -21,6 +24,12 @@
                 <tr>
                     <th>商品名</th>
                     <td th:text="${item.name}"></td>
+                </tr>
+                <tr>
+                    <th>カテゴリ</th>
+                    <td>
+                        <span class="category-badge" th:text="${item.category != null ? item.category.name : '未設定'}"></span>
+                    </td>
                 </tr>
                 <tr>
                     <th>価格</th>

@@ -6,7 +6,7 @@
 </head>
 <body>
     <div class="page-container page-container--narrow">
-        <a class="back-link" th:href="@{/items/getOne/{id}(id=${item.id})}">← 商品詳細へ戻る</a>
+        <a class="back-link" th:href="@{/items/{id}(id=${item.id})}">← 商品詳細へ戻る</a>
 
         <div class="page-header">
             <h1 class="page-title">商品の編集</h1>
@@ -33,7 +33,7 @@
 
                     <div class="form-actions">
                         <button class="btn btn-primary" type="submit">更新する</button>
-                        <a class="btn" th:href="@{/items/getOne/{id}(id=${item.id})}">キャンセル</a>
+                        <a class="btn" th:href="@{/items/{id}(id=${item.id})}">キャンセル</a>
                     </div>
                 </form>
             </div>
