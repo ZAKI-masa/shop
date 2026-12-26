@@ -1,144 +1,113 @@
 # クラス図
 
-Spring Bootアプリケーションの主要クラスと、それらの依存関係を示します。
+`shop` アプリケーション（Spring Boot）の主要クラスと役割・関係を示します。  
+関連資料: [かんたん全体図](./overview.md) / [画面設計書](./screen_design.md) / [シーケンス図集](./sequence_diagrams.md)
 
 ```mermaid
 classDiagram
     direction LR
 
-    class Item {
-        <<Entity>>
-        -Integer id
-        -String name
-        -Integer price
-        -Category category
-        +getId() Integer
-        +setId(Integer) void
-        +getName() String
-        +setName(String) void
-        +getPrice() Integer
-        +setPrice(Integer) void
-        +getCategory() Category
-        +setCategory(Category) void
-    }
-
-    class Category {
-        <<Entity>>
-        -Integer id
-        -String name
-        -List~Item~ itemList
-        +getId() Integer
-        +setId(Integer) void
-        +getName() String
-        +setName(String) void
-        +getItemList() List~Item~
-        +setItemList(List~Item~) void
-    }
-
-    class ItemRepository {
-        <<Repository>>
-        <<interface>>
-        +findByPrice(Integer) List~Item~
-        +findByNameAndPrice(String, Integer) List~Item~
-        +findByNameLike(String) List~Item~
-        +findItemInnerJoin(Integer) Item
-    }
-
-    class JpaRepository {
-        <<interface>>
+    class IndexController {
+        <<Controller>>
+        トップから商品一覧へ移動
     }
 
     class ItemController {
         <<Controller>>
-        -ItemRepository repository
-        -EntityManager entityManager
-        +showItemList(Model) String
-        +showItem(int, Model) String
-        +createComplete(ItemForm) String
-        +updateComplete(ItemForm, int) String
-        +deleteComplete(ItemForm) String
-        +searchWithNamedQuery(int, Model) String
-        +searchWithQuery(int, Model) String
-    }
-
-    class ItemPagingController {
-        <<Controller>>
-        -ItemRepository repository
-        +showItemPagingList(Model, Pageable) String
+        商品の一覧・詳細・登録・編集・削除
     }
 
     class SessionController {
         <<Controller>>
-        +login(Model) String
-        +doLogin(LoginForm, BindingResult, HttpSession, RedirectAttributes) String
-        +logout(HttpSession) String
+        ログイン・ログアウト
     }
 
-    class IndexController {
-        <<Controller>>
+    class ShopExceptionHandler {
+        <<ControllerAdvice>>
+        不正URL時の404案内
     }
 
     class ItemForm {
-        -int id
-        -String name
-        -int price
-        +getId() int
-        +setId(int) void
-        +getName() String
-        +setName(String) void
-        +getPrice() int
-        +setPrice(int) void
+        <<Form>>
+        商品入力値と入力チェック
     }
 
     class LoginForm {
-        <<@Login>>
-        -int userId
-        -String password
-        +getUserId() int
-        +setUserId(int) void
-        +getPassword() String
-        +setPassword(String) void
-    }
-
-    class ShopConfig {
-        <<Configuration>>
-        +addArgumentResolvers(List~HandlerMethodArgumentResolver~) void
-    }
-
-    class AccessInfoInterceptor {
-        <<Aspect>>
-        +printMessage(JoinPoint) void
-    }
-
-    class SessionInterceptor {
-        <<Aspect>>
-        -HttpSession session
-        +printMessage(JoinPoint) void
-    }
-
-    class LoginValidator {
-        <<ConstraintValidator>>
-        +isValid(Object, ConstraintValidatorContext) boolean
+        <<Form>>
+        ログイン入力値と入力チェック
     }
 
     class Login {
         <<Annotation>>
+        認証チェック定義
     }
 
-    Category "1" o-- "0..*" Item : itemList
-    Item --> "0..1" Category : category
-    ItemRepository --|> JpaRepository
-    ItemRepository ..> Item : manages
-    ItemController --> ItemRepository : repository
-    ItemController ..> EntityManager : uses
-    ItemController ..> ItemForm : binds
-    ItemController ..> Item : creates / updates
-    ItemPagingController --> ItemRepository : repository
-    ItemPagingController ..> Item : reads
-    SessionController ..> LoginForm : binds
-    ShopConfig ..> HandlerMethodArgumentResolver : registers
-    Login ..> LoginValidator : validated by
-    LoginForm ..> Login : annotation
-    SessionInterceptor ..> HttpSession : session check
-    AccessInfoInterceptor ..> Controller : observes
+    class LoginValidator {
+        <<Validator>>
+        IDとパスワード照合
+    }
+
+    class ItemRepository {
+        <<Repository>>
+        商品の検索・保存・削除
+    }
+
+    class CategoryRepository {
+        <<Repository>>
+        カテゴリの一覧取得・検索
+    }
+
+    class Item {
+        <<Entity>>
+        商品データ
+    }
+
+    class Category {
+        <<Entity>>
+        カテゴリデータ
+    }
+
+    class ShopConfig {
+        <<Config>>
+        ページング設定・ログイン制限登録
+    }
+
+    class LoginInterceptor {
+        <<Interceptor>>
+        未ログイン制限・キャッシュ無効化
+    }
+
+    class AccessInfoInterceptor {
+        <<Aspect>>
+        GETアクセスログ出力
+    }
+
+    ItemController --> ItemRepository : 商品を操作
+    ItemController --> CategoryRepository : カテゴリを取得
+    ItemController ..> ItemForm : 入力を受け取る
+    ItemRepository --> Item : 管理
+    CategoryRepository --> Category : 管理
+    Item --> Category : 属する
+
+    SessionController ..> LoginForm : 入力を受け取る
+    LoginForm ..> Login : 制約を付与
+    Login ..> LoginValidator : 検証を実行
+
+    ShopConfig --> LoginInterceptor : 全画面へ登録
 ```
+
+## パッケージ別の役割一覧
+
+| パッケージ | クラス | 役割 |
+| :--- | :--- | :--- |
+| `controller` | `IndexController` | `/` へのアクセスを `/items` へリダイレクト |
+| `controller` | `ItemController` | 商品の一覧検索・ページ分け・詳細・登録・編集・削除・商品なし 404 対応 |
+| `controller` | `SessionController` | ログイン画面表示・認証処理・ログアウト処理 |
+| `controller` | `ShopExceptionHandler` | URL パラメータの型不一致時に日本語 404 画面を返却 |
+| `form` | `ItemForm` / `LoginForm` | 画面入力の受け皿と Bean Validation 定義 |
+| `repository` | `ItemRepository` / `CategoryRepository` | SQLite（`items` / `categories`）へのデータアクセス |
+| `entity` | `Item` / `Category` | テーブルと対応するエンティティ（多対一で関連付け） |
+| `config` | `ShopConfig` | 1ページ10件の既定ページング設定と `LoginInterceptor` の登録 |
+| `interceptor` | `LoginInterceptor` | 未ログイン時の `/login` リダイレクトとキャッシュ無効化ヘッダ付与 |
+| `interceptor` | `AccessInfoInterceptor` | `@GetMapping` 実行前のアクセスログ出力 |
+| `util` | `Login` / `LoginValidator` | ログイン認証用のカスタムバリデーション |

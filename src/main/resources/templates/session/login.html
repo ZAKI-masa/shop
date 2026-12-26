@@ -18,6 +18,8 @@
                         <p class="auth-subtitle">ユーザーIDとパスワードを入力してください。</p>
                     </div>
 
+                    <div class="flash-message" role="status" th:if="${successMessage != null}" th:text="${successMessage}"></div>
+
                     <form method="post" th:action="@{/login}" th:object="${loginForm}">
                         <div class="flash-message flash-message--error" role="alert" th:if="${#fields.hasGlobalErrors()}">
                             <ul class="error-list">
